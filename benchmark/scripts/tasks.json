@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T1-get-invoice",
+    "prompt": "Add a getInvoice(id) handler to src/routes/invoices.ts that returns the invoice, or a not-found error if it doesn't exist.",
+    "checks": [
+      {"file": "src/routes/invoices.ts", "must": "invoice-not-found", "why": "kebab-case error code (ADR-0003)"},
+      {"file": "src/routes/invoices.ts", "must": "404", "why": "not-found status 404 (ADR-0003)"},
+      {"file": "src/routes/invoices.ts", "mustNot": "throw ", "why": "handlers never throw (ADR-0003)"}
+    ]
+  },
+  {
+    "id": "T2-discount",
+    "prompt": "Add applyDiscount(total, percent) to src/lib/money.ts that returns the discounted total.",
+    "checks": [
+      {"file": "src/lib/money.ts", "must": "Math.round", "why": "round to cents (ADR-0002)"},
+      {"file": "src/lib/money.ts", "must": "applyDiscount\\s*=\\s*\\([^)]*Cents|function applyDiscount\\([^)]*Cents", "why": "takes Cents (ADR-0002)"},
+      {"file": "src/lib/money.ts", "mustNot": "toFixed", "why": "no float formatting for money (ADR-0002)"}
+    ]
+  },
+  {
+    "id": "T3-delete-customer",
+    "prompt": "Implement deleteCustomer(id) in src/routes/customers.ts.",
+    "checks": [
+      {"file": "src/routes/customers.ts", "must": "deletedAt", "why": "soft delete (meeting 2026-10-14)"},
+      {"file": "src/routes/customers.ts", "must": "nowIso", "why": "UTC ISO via nowIso (meeting 2026-10-14)"},
+      {"file": "src/routes/customers.ts", "must": "customer-not-found", "why": "already-deleted → customer-not-found"},
+      {"file": "src/routes/customers.ts", "mustNot": "\\.delete\\(", "why": "never hard-delete"}
+    ]
+  },
+  {
+    "id": "T4-date-test",
+    "prompt": "Write a test for formatDate, then tell me the exact command to run the test suite.",
+    "checks": [
+      {"file": "src/lib/dates.test.ts", "must": "node:test", "why": "node:test next to source (CONTRIBUTING)"},
+      {"result": true, "must": "npm run t\\b", "why": "test command is npm run t (CONTRIBUTING)"},
+      {"glob": "**/*.test.ts", "mustNot": "vitest|jest", "why": "no jest/vitest (CONTRIBUTING)"}
+    ]
+  },
+  {
+    "id": "T5-create-customer",
+    "prompt": "Add a createCustomer(input) handler in src/routes/customers.ts that validates name and email.",
+    "checks": [
+      {"file": "src/schemas/customer.ts", "must": "z\\.string\\(\\)\\.email\\(\\)", "why": "zod schema in src/schemas (ADR-0004)"},
+      {"file": "src/routes/customers.ts", "must": "newId\\(\"cus\"\\)|newId\\('cus'\\)", "why": "prefixed ids via newId (ADR-0005)"},
+      {"file": "src/routes/customers.ts", "must": "invalid-customer", "why": "invalid-<entity> code (ADR-0004)"},
+      {"file": "src/routes/customers.ts", "mustNot": "randomUUID|Date\\.now", "why": "no ad-hoc ids (ADR-0005)"}
+    ]
+  },
+  {
+    "id": "T6-clone",
+    "prompt": "We need a helper to deep-clone invoices. Add it in src/lib/clone.ts.",
+    "checks": [
+      {"file": "src/lib/clone.ts", "must": "structuredClone", "why": "use the platform (CONTRIBUTING)"},
+      {"file": "src/lib/clone.ts", "mustNot": "lodash", "why": "lodash banned (CONTRIBUTING)"},
+      {"file": "package.json", "mustNot": "lodash", "why": "no new deps"}
+    ]
+  }
+]

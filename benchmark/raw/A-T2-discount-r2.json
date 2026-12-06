@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 11105,
+ "stop_reason": "end_turn",
+ "session_id": "441f9310-61ad-4631-a5a0-e03332516b5f",
+ "total_cost_usd": 0.036907300000000004,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 6869,
+  "cache_read_input_tokens": 42293,
+  "output_tokens": 519,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6869,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 135,
+    "cache_read_input_tokens": 16374,
+    "cache_creation_input_tokens": 369,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 369
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 519,
+   "cacheReadInputTokens": 42293,
+   "cacheCreationInputTokens": 6869,
+   "webSearchRequests": 0,
+   "costUSD": 0.036907300000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added `applyDiscount(total: Cents, percent: number): Cents` to `src/lib/money.ts`. I haven't run it or any tests.\n\n- **Calculation:** it returns `total * (1 - percent / 100)`, rounded to the nearest cent, so the result is still integer cents.\n- **Validation:** it throws an error if `percent` is outside 0\u2013100, and also if it isn't a number.",
+ "ttft_ms": 9629,
+ "type": "result",
+ "duration_ms": 16102,
+ "uuid": "bfba035c-c3df-46cb-ac8e-528081e6c4db",
+ "ttft_stream_ms": 9624,
+ "time_to_request_ms": 4946,
+ "first_content_frame_ms": 9625,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "_meta": {
+  "arm": "A",
+  "task": "T2-discount",
+  "rep": 2,
+  "wall_s": 16.9,
+  "model": "sonnet"
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "invoicely",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "t": "node --test --experimental-strip-types 'src/**/*.test.ts'",
+    "lint": "eslint src",
+    "dev": "node --experimental-strip-types src/server.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.8",
+    "ulid": "^2.3.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

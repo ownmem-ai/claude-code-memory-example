@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 15987,
+ "stop_reason": "end_turn",
+ "session_id": "933d70d6-f6ef-41b0-a1cd-9c2fd583df7f",
+ "total_cost_usd": 0.0598977,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 9780,
+  "cache_read_input_tokens": 80677,
+  "output_tokens": 1269,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9780,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 157,
+    "cache_read_input_tokens": 18811,
+    "cache_creation_input_tokens": 843,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 843
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1269,
+   "cacheReadInputTokens": 80677,
+   "cacheCreationInputTokens": 9780,
+   "webSearchRequests": 0,
+   "costUSD": 0.0598977,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added `cloneInvoice(invoice)` in `src/lib/clone.ts`. It deep-clones an `Invoice` with the built-in `structuredClone`. `CONTRIBUTING.md` bans `lodash` and tells contributors to use `structuredClone` instead.\n\nI also added `src/lib/clone.test.ts`, which checks that the clone equals the original and that changing the clone doesn't change the original. I didn't run the tests (`npm run t`).",
+ "ttft_ms": 8227,
+ "type": "result",
+ "duration_ms": 19163,
+ "uuid": "91f701f4-3eaa-4a21-95cf-fdbd429f929c",
+ "ttft_stream_ms": 7990,
+ "time_to_request_ms": 3109,
+ "first_content_frame_ms": 7991,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "_meta": {
+  "arm": "A",
+  "task": "T6-clone",
+  "rep": 3,
+  "wall_s": 19.9,
+  "model": "sonnet"
+ }
+}

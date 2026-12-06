@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 16178,
+ "stop_reason": "end_turn",
+ "session_id": "2759221a-9a06-4262-84e1-56b297fd9b22",
+ "total_cost_usd": 0.0644232,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 10239,
+  "cache_read_input_tokens": 63412,
+  "output_tokens": 1711,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10239,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 286,
+    "cache_read_input_tokens": 19189,
+    "cache_creation_input_tokens": 924,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 924
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1711,
+   "cacheReadInputTokens": 63412,
+   "cacheCreationInputTokens": 10239,
+   "webSearchRequests": 0,
+   "costUSD": 0.0644232,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added `createCustomer(input)` to `src/routes/customers.ts`. I haven't run it or any tests, and I didn't add a test file.\n\n- **Schema:** The new `src/schemas/customer.ts` defines `createCustomerSchema`. It requires `name` to be a non-empty string (trimmed) and `email` to pass `z.string().email()`.\n- **Handler:** `createCustomer` parses the input with `safeParse`. If validation fails, it returns an `invalid-customer` error with status 400. If it passes, it builds a customer with a `cus` id from `newId`, `createdAt` from `nowIso()` and `deletedAt` set to `null`. It saves that customer with `db.customers.put` and returns it through `ok()`.\n\nThe handler follows the same pattern as `createInvoice`. It returns a `Result` and doesn't throw.",
+ "ttft_ms": 7995,
+ "type": "result",
+ "duration_ms": 19856,
+ "uuid": "5c335f53-2cde-401f-a523-8f57d69e4b1b",
+ "ttft_stream_ms": 7633,
+ "time_to_request_ms": 3604,
+ "first_content_frame_ms": 7633,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "_meta": {
+  "arm": "B",
+  "task": "T5-create-customer",
+  "rep": 1,
+  "wall_s": 20.7,
+  "model": "sonnet"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 13864,
+ "stop_reason": "end_turn",
+ "session_id": "f8cd1234-f759-43b2-b20d-2ed99716f6e1",
+ "total_cost_usd": 0.0366407,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 5823,
+  "cache_read_input_tokens": 61327,
+  "output_tokens": 720,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5823,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 140,
+    "cache_read_input_tokens": 17071,
+    "cache_creation_input_tokens": 381,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 381
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 720,
+   "cacheReadInputTokens": 61327,
+   "cacheCreationInputTokens": 5823,
+   "webSearchRequests": 0,
+   "costUSD": 0.0366407,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added `getInvoice(id)` to `src/routes/invoices.ts`. I haven't run or tested it.\n\nIt looks the invoice up with `db.invoices.get(id)` and returns `ok(invoice)` if it exists. If it doesn't, it returns `err(appError(\"invoice-not-found\", \"Invoice <id> not found\", 404))`. The 404 status is my choice, since `appError` defaults to 400.",
+ "ttft_ms": 12149,
+ "type": "result",
+ "duration_ms": 18739,
+ "uuid": "a25358cc-11cc-401c-ba69-c5ce5e0bdb6f",
+ "ttft_stream_ms": 11633,
+ "time_to_request_ms": 4806,
+ "first_content_frame_ms": 11633,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "_meta": {
+  "arm": "A",
+  "task": "T1-get-invoice",
+  "rep": 1,
+  "wall_s": 19.6,
+  "model": "sonnet"
+ }
+}

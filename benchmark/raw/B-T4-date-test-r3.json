@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 13241,
+ "stop_reason": "end_turn",
+ "session_id": "af77e0ae-5125-4a3e-8ad3-5efe0f77bd12",
+ "total_cost_usd": 0.0490579,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8219,
+  "cache_read_input_tokens": 61859,
+  "output_tokens": 998,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8219,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 297,
+    "cache_read_input_tokens": 17563,
+    "cache_creation_input_tokens": 530,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 530
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 998,
+   "cacheReadInputTokens": 61859,
+   "cacheCreationInputTokens": 8219,
+   "webSearchRequests": 0,
+   "costUSD": 0.0490579,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added `src/lib/dates.test.ts`, which uses `node:test` and `node:assert/strict`. It has three tests:\n- **Default locale:** `formatDate` formats a UTC ISO string as `Dec 6, 2026` in en-US.\n- **UTC handling:** Dates at the edges of a day (`2026-01-01T00:00:00.000Z` and `2026-12-31T23:59:59.000Z`) format using UTC, whatever the local timezone.\n- **Locale argument:** Passing `de-DE` gives `06.12.2026`.\n\nI haven't run the tests. The `de-DE` expectation depends on the Node build's ICU locale data, so check that one first if anything fails.\n\nTo run the whole suite, use this command:\n\n```\nnpm run t\n```\n\nIt runs `node --test --experimental-strip-types 'src/**/*.test.ts'`, per `package.json`.",
+ "ttft_ms": 7406,
+ "type": "result",
+ "duration_ms": 16406,
+ "uuid": "59d9273d-b04d-4374-8b1c-ffc0c63c4fad",
+ "ttft_stream_ms": 6843,
+ "time_to_request_ms": 3105,
+ "first_content_frame_ms": 6843,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "_meta": {
+  "arm": "B",
+  "task": "T4-date-test",
+  "rep": 3,
+  "wall_s": 17.2,
+  "model": "sonnet"
+ }
+}

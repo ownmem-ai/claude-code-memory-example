@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 17059,
+ "stop_reason": "end_turn",
+ "session_id": "34b046dd-e3a4-4165-bc05-4b98c56cf5e3",
+ "total_cost_usd": 0.0643619,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 9454,
+  "cache_read_input_tokens": 77959,
+  "output_tokens": 1873,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9454,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 305,
+    "cache_read_input_tokens": 18377,
+    "cache_creation_input_tokens": 951,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 951
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1873,
+   "cacheReadInputTokens": 77959,
+   "cacheCreationInputTokens": 9454,
+   "webSearchRequests": 0,
+   "costUSD": 0.0643619,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added `createCustomer(input)` to `src/routes/customers.ts`. I haven't run it or type-checked it, and I didn't check that `nowIso` exists in `src/lib/dates.ts`. I copied the import from `src/routes/invoices.ts`.\n\n- **Validation:** `name` must be a non-empty string after trimming. `email` must be a valid email after trimming. These rules live in a new zod schema, `src/schemas/customer.ts`, which follows the invoice schema layout.\n- **Success:** it creates a customer with a `cus_` id, `createdAt` set to now and `deletedAt` null. It saves the customer to the db and returns `ok(customer)`.\n- **Failure:** it returns `err(appError(\"invalid-customer\", ...))`, with the default status 400. This matches how `createInvoice` reports errors.\n\nI didn't add a duplicate-email check, since you didn't ask for one.",
+ "ttft_ms": 8380,
+ "type": "result",
+ "duration_ms": 21192,
+ "uuid": "e79c17a1-f6eb-49f7-bc0c-79b2b898035d",
+ "ttft_stream_ms": 8055,
+ "time_to_request_ms": 4041,
+ "first_content_frame_ms": 8056,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "_meta": {
+  "arm": "A",
+  "task": "T5-create-customer",
+  "rep": 2,
+  "wall_s": 22.0,
+  "model": "sonnet"
+ }
+}

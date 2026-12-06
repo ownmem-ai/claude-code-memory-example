@@ -1,0 +1,106 @@
+{
+ "duration_api_ms": 13737,
+ "stop_reason": "end_turn",
+ "session_id": "4a62362c-2bd0-4795-9f9a-0ceb10cf3a6b",
+ "total_cost_usd": 0.0555586,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9521,
+  "cache_read_input_tokens": 62786,
+  "output_tokens": 1118,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9521,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 185,
+    "cache_read_input_tokens": 18489,
+    "cache_creation_input_tokens": 906,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 906
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 1118,
+   "cacheReadInputTokens": 62786,
+   "cacheCreationInputTokens": 9521,
+   "webSearchRequests": 0,
+   "costUSD": 0.0555586,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added `deleteCustomer(id)` to `src/routes/customers.ts`. I haven't run it or any tests, and I didn't add a test file.\n\n- **Soft delete:** it sets `deletedAt` to `nowIso()` and saves the customer with `db.customers.put`. It returns `ok(deletedCustomer)`.\n- **Not found:** if the id doesn't exist, or the customer is already deleted, it returns `err(appError(\"customer-not-found\", ..., 404))`. It never throws.\n\nThese follow the project conventions in the memory notes.",
+ "ttft_ms": 9564,
+ "type": "result",
+ "duration_ms": 18753,
+ "uuid": "45c3254d-7138-4f55-9d31-040b8148b74c",
+ "ttft_stream_ms": 9353,
+ "time_to_request_ms": 4925,
+ "first_content_frame_ms": 9353,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "_meta": {
+  "arm": "B",
+  "task": "T3-delete-customer",
+  "rep": 3,
+  "wall_s": 19.6,
+  "model": "sonnet"
+ }
+}
